@@ -23,7 +23,7 @@ O **GOTY Picks** é uma aplicação **JAMstack** desacoplada com backend serverl
 
 1. **Scraper (`scraper/`)**: Extrai, valida e gera arquivos JSON contendo todas as categorias, indicados e vencedores do The Game Awards (2014 a 2026).
 2. **Frontend (`web/`)**: SPA React com TypeScript e Tailwind CSS hospedada no GitHub Pages. Não depende de servidor Node rodando.
-3. **Backend (`supabase/`)**: Banco de dados PostgreSQL com Row Level Security (RLS), autenticação OAuth (Google, Discord, GitHub) e funções RPC para cálculo de ranking e agregação de votos.
+3. **Backend (`supabase/`)**: Banco de dados PostgreSQL com Row Level Security (RLS), autenticação por magic link via e-mail e funções RPC para cálculo de ranking e agregação de votos.
 
 ---
 
@@ -65,7 +65,7 @@ Cada edição anual passa por três estados fundamentais:
    - Vota normalmente na interface.
    - Os palpites são salvos no `localStorage` do navegador (`goty_picks_votes_<ano>`).
 2. **Login do Usuário**:
-   - Ao fazer login (via Google, Discord, GitHub ou Magic Link), o hook `useBallot` detecta a transição.
+   - Ao fazer login (via Magic Link por e-mail), o hook `useBallot` detecta a transição.
    - Faz um merge inteligente: votos do localStorage que não existiam na nuvem são enviados via `upsert` para o Supabase.
    - Os votos salvos no banco passam a ser sincronizados em qualquer dispositivo do usuário.
 

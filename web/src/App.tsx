@@ -31,8 +31,9 @@ export const App: React.FC = () => {
     error
   } = useEditions();
 
-  const { configured, loading: authLoading, user, sendMagicLink, signInWithOAuth, signOut } = useAuth();
+  const { configured, loading: authLoading, user, sendMagicLink, signOut } = useAuth();
   const { profile } = useProfile(user);
+  const userDisplayName = profile?.displayName || user?.user_metadata?.full_name || user?.user_metadata?.name || user?.email?.split('@')[0];
   const databaseStatus = useEditionLifecycle(currentEdition?.year, currentEdition?.status);
   const activeEdition = currentEdition && databaseStatus
     ? { ...currentEdition, status: databaseStatus }
@@ -94,6 +95,16 @@ export const App: React.FC = () => {
         totalCategories={totalCategories}
         status={activeEdition?.status}
         currentYear={editions[0]?.year}
+        authSlot={
+          <AuthButton
+            configured={configured}
+            loading={authLoading}
+            email={user?.email}
+            displayName={userDisplayName}
+            onSendMagicLink={sendMagicLink}
+            onSignOut={signOut}
+          />
+        }
       />
 
       {/* Main Content Area */}
@@ -134,21 +145,12 @@ export const App: React.FC = () => {
                 o seu ano e monte sua própria edição do The Game Awards.
 
               </p>
-              <div className="mt-4 flex flex-col items-center gap-2">
-                <AuthButton
-                  configured={configured}
-                  loading={authLoading}
-                  email={user?.email}
-                  onSendMagicLink={sendMagicLink}
-                  onSignInWithOAuth={signInWithOAuth}
-                  onSignOut={signOut}
-                />
-                {configured && !user && (
-                  <p className="text-xs text-slate-500">Entre para sincronizar suas escolhas entre dispositivos.</p>
-                )}
-                {user && syncing && <p className="text-xs text-slate-500">Sincronizando escolhas...</p>}
-                {syncError && <p className="text-xs text-rose-300">{syncError}</p>}
-              </div>
+              {((user && syncing) || syncError) && (
+                <div className="mt-4 flex flex-col items-center gap-2">
+                  {user && syncing && <p className="text-xs text-slate-500">Sincronizando escolhas...</p>}
+                  {syncError && <p className="text-xs text-rose-300">{syncError}</p>}
+                </div>
+              )}
             </div>
 
             {/* Personal favorites */}
@@ -164,7 +166,7 @@ export const App: React.FC = () => {
                   progressPercentage={progressPercentage}
                   onClear={clearVotes}
                   saveStatus={saveStatus}
-                  displayName={profile?.displayName || user?.user_metadata?.full_name || user?.user_metadata?.name || user?.email?.split('@')[0] || 'Jogador'}
+                  displayName={userDisplayName || 'Jogador'}
                 />
 
                 {/* Search Bar & Spoiler Toggle */}
