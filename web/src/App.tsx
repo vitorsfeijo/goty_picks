@@ -31,7 +31,7 @@ export const App: React.FC = () => {
     error
   } = useEditions();
 
-  const { configured, loading: authLoading, user, sendMagicLink, signOut } = useAuth();
+  const { configured, loading: authLoading, user, sendMagicLink, signInWithOAuth, signOut } = useAuth();
   const { profile } = useProfile(user);
   const userDisplayName = profile?.displayName || user?.user_metadata?.full_name || user?.user_metadata?.name || user?.email?.split('@')[0];
   const databaseStatus = useEditionLifecycle(currentEdition?.year, currentEdition?.status);
@@ -102,6 +102,7 @@ export const App: React.FC = () => {
             email={user?.email}
             displayName={userDisplayName}
             onSendMagicLink={sendMagicLink}
+            onSignInWithOAuth={signInWithOAuth}
             onSignOut={signOut}
           />
         }

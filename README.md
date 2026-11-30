@@ -12,8 +12,8 @@ regras de acesso.
   pessoais após a cerimônia.
 - Persistência local para visitantes e sincronização entre dispositivos para
   pessoas autenticadas.
-- Login sem senha por e-mail (magic link), acessível pelo botão "Entrar" na
-  barra superior.
+- Login com Discord ou GitHub (1 clique) ou sem senha por e-mail (magic link),
+  acessível pelo botão "Entrar" na barra superior.
 - Banco PostgreSQL com migrations, RLS, deadline de votação, resultados e RPCs
   para distribuição comunitária e leaderboard.
 
@@ -91,14 +91,18 @@ uma referência histórica. A implementação ativa está em
 
 ### Autenticação local e hospedada
 
-O login é feito apenas por **magic link**: a pessoa informa o e-mail no botão
-"Entrar" da barra superior e recebe um link de acesso, sem senha.
+O botão "Entrar" da barra superior oferece três opções de login:
+
+- **Discord** — 1 clique via OAuth.
+- **GitHub** — 1 clique via OAuth.
+- **Magic link** — link de acesso enviado por e-mail, sem senha.
 
 Para desenvolvimento local, o Supabase exibe os e-mails no Mailpit da stack
 local. No projeto hospedado:
 
-1. Em **Authentication → Providers**, mantenha o provedor **Email** habilitado
-   e os provedores sociais (Google, Discord, GitHub) desabilitados.
+1. Em **Authentication → Sign In / Providers**, mantenha **Email**, **Discord**
+   e **GitHub** habilitados, com o Client ID e o Client Secret de cada
+   provedor social.
 2. Em **Authentication → URL Configuration**, inclua as URLs de redirect
    permitidas:
 

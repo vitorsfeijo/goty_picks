@@ -32,7 +32,7 @@ supabase/
 Armazena dados públicos dos jogadores.
 - `id (UUID)`: Chave primária referenciando `auth.users.id` (`on delete cascade`).
 - `display_name (TEXT)`: Nome público exibido no Leaderboard e pódio.
-- `avatar_url (TEXT)`: Foto de perfil opcional (o login por e-mail não preenche; contas antigas de OAuth podem ter).
+- `avatar_url (TEXT)`: Foto de perfil (importada de Discord/GitHub via OAuth; vazia no login por e-mail).
 - `created_at / updated_at`: Timestamps automáticos.
 - **Trigger `on_auth_user_created`**: Cria automaticamente uma linha em `profiles` sempre que um usuário se cadastra no Supabase Auth.
 

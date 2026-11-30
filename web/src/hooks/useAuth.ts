@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
+/** Social providers enabled in the hosted Supabase project (Email is always on). */
+export type OAuthProvider = 'discord' | 'github';
+
 export function useAuth() {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(isSupabaseConfigured);
@@ -42,6 +45,17 @@ export function useAuth() {
     return { error: error?.message };
   };
 
+  const signInWithOAuth = async (provider: OAuthProvider) => {
+    if (!supabase) return { error: 'Supabase ainda não está configurado.' };
+
+    const redirectTo = `${window.location.origin}${window.location.pathname}`;
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider,
+      options: { redirectTo }
+    });
+    return { error: error?.message };
+  };
+
   const signOut = async () => {
     if (!supabase) return;
     const { error } = await supabase.auth.signOut();
@@ -53,6 +67,7 @@ export function useAuth() {
     loading,
     user: session?.user ?? null,
     sendMagicLink,
+    signInWithOAuth,
     signOut
   };
 }
