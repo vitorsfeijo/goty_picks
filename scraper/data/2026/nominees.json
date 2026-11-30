@@ -2,7 +2,1303 @@
   "year": 2026,
   "title": "The Game Awards 2026",
   "status": "open",
-  "last_updated": "2026-09-06T10:30:00+00:00",
-  "categories_count": 0,
-  "categories": []
+  "last_updated": "2026-11-30T23:33:33.467229+00:00",
+  "categories_count": 30,
+  "categories": [
+    {
+      "id": "jogo-do-ano",
+      "title": "Jogo do Ano",
+      "nominees": [
+        {
+          "id": "007-first-light",
+          "name": "007 First Light",
+          "details": "IO Interactive",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "control-resonant",
+          "name": "Control Resonant",
+          "details": "Remedy Entertainment",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "grand-theft-auto-vi",
+          "name": "Grand Theft Auto VI",
+          "details": "Rockstar Games",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "the-legend-of-zelda-ocarina-of-time",
+          "name": "The Legend of Zelda: Ocarina of Time",
+          "details": "Nintendo EPD / Nintendo",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "phantom-blade-zero",
+          "name": "Phantom Blade Zero",
+          "details": "S-Game",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "resident-evil-requiem",
+          "name": "Resident Evil Requiem",
+          "details": "Capcom",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-direcao-de-jogo",
+      "title": "Melhor Direção de Jogo",
+      "nominees": [
+        {
+          "id": "control-resonant",
+          "name": "Control Resonant",
+          "details": "Remedy Entertainment",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "grand-theft-auto-vi",
+          "name": "Grand Theft Auto VI",
+          "details": "Rockstar Games",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "pragmata",
+          "name": "Pragmata",
+          "details": "Capcom",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "phantom-blade-zero",
+          "name": "Phantom Blade Zero",
+          "details": "S-Game",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "resident-evil-requiem",
+          "name": "Resident Evil Requiem",
+          "details": "Capcom",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-narrativa",
+      "title": "Melhor Narrativa",
+      "nominees": [
+        {
+          "id": "007-first-light",
+          "name": "007 First Light",
+          "details": "IO Interactive",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "the-blood-of-dawnwalker",
+          "name": "The Blood of Dawnwalker",
+          "details": "Rebel Wolves / Bandai Namco Entertainment",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "control-resonant",
+          "name": "Control Resonant",
+          "details": "Remedy Entertainment",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "grand-theft-auto-vi",
+          "name": "Grand Theft Auto VI",
+          "details": "Rockstar Games",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "resident-evil-requiem",
+          "name": "Resident Evil Requiem",
+          "details": "Capcom",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-direcao-de-arte",
+      "title": "Melhor Direção de Arte",
+      "nominees": [
+        {
+          "id": "control-resonant",
+          "name": "Control Resonant",
+          "details": "Remedy Entertainment",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "grand-theft-auto-vi",
+          "name": "Grand Theft Auto VI",
+          "details": "Rockstar Games",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "mouse-p-i-for-hire",
+          "name": "Mouse: P.I. for Hire",
+          "details": "Fumi Games / PlaySide Studios",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "phantom-blade-zero",
+          "name": "Phantom Blade Zero",
+          "details": "S-Game",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "the-legend-of-zelda-ocarina-of-time",
+          "name": "The Legend of Zelda: Ocarina of Time",
+          "details": "Nintendo EPD / Nintendo",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-trilha-sonora",
+      "title": "Melhor Trilha Sonora",
+      "nominees": [
+        {
+          "id": "ace-combat-8-wings-of-theve",
+          "name": "Ace Combat 8: Wings of Theve",
+          "details": "Bandai Namco Aces / Bandai Namco Entertainment",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "grand-theft-auto-vi",
+          "name": "Grand Theft Auto VI",
+          "details": "Rockstar Games",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "the-legend-of-zelda-ocarina-of-time",
+          "name": "The Legend of Zelda: Ocarina of Time",
+          "details": "Nintendo EPD / Nintendo",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "mixtape",
+          "name": "Mixtape",
+          "details": "Beethoven & Dinosaur / Annapurna Interactive",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "phantom-blade-zero",
+          "name": "Phantom Blade Zero",
+          "details": "S-Game",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-design-de-audio",
+      "title": "Melhor Design de Áudio",
+      "nominees": [
+        {
+          "id": "ace-combat-8-wings-of-theve",
+          "name": "Ace Combat 8: Wings of Theve",
+          "details": "Bandai Namco Aces / Bandai Namco Entertainment",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "control-resonant",
+          "name": "Control Resonant",
+          "details": "Remedy Entertainment",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "grand-theft-auto-vi",
+          "name": "Grand Theft Auto VI",
+          "details": "Rockstar Games",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "resident-evil-requiem",
+          "name": "Resident Evil Requiem",
+          "details": "Capcom",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "star-wars-galactic-racer",
+          "name": "Star Wars: Galactic Racer",
+          "details": "Fuse Games / Secret Mode",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-performance",
+      "title": "Melhor Performance",
+      "nominees": [
+        {
+          "id": "angela-sant-albano-como-grace-ashcroft",
+          "name": "Angela Sant'Albano como Grace Ashcroft",
+          "details": "Resident Evil Requiem",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "liam-mcintyre-como-wolverine",
+          "name": "Liam McIntyre como Wolverine",
+          "details": "Marvel's Wolverine",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "manni-l-perez-como-lucia-caminos",
+          "name": "Manni L. Perez como Lucia Caminos",
+          "details": "Grand Theft Auto VI",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "patrick-gibson-como-james-bond",
+          "name": "Patrick Gibson como James Bond",
+          "details": "007 First Light",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "rahul-kohli-como-arjun-devraj",
+          "name": "Rahul Kohli como Arjun Devraj",
+          "details": "Saros",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "jogo-mais-impactante",
+      "title": "Jogo Mais Impactante",
+      "nominees": [
+        {
+          "id": "big-walk",
+          "name": "Big Walk",
+          "details": "House House / Panic",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "cairn",
+          "name": "Cairn",
+          "details": "The Game Bakers",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "forever-ago",
+          "name": "Forever Ago",
+          "details": "Third Shift / Annapurna Interactive",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "life-is-strange-reunion",
+          "name": "Life Is Strange: Reunion",
+          "details": "Deck Nine / Square Enix",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "lily-s-world-xd",
+          "name": "Lily's World XD",
+          "details": "SonderingEmily / Kwalee",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "mixtape",
+          "name": "Mixtape",
+          "details": "Beethoven & Dinosaur / Annapurna Interactive",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-jogo-independente",
+      "title": "Melhor Jogo Independente",
+      "nominees": [
+        {
+          "id": "big-walk",
+          "name": "Big Walk",
+          "details": "House House / Panic",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "cairn",
+          "name": "Cairn",
+          "details": "The Game Bakers",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "denshattack",
+          "name": "Denshattack!",
+          "details": "Undercoders / Fireshine Games",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "mewgenics",
+          "name": "Mewgenics",
+          "details": "Edmund McMillen, Tyler Glaiel",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "mina-the-hollower",
+          "name": "Mina the Hollower",
+          "details": "Yacht Club Games",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-estreia-independente",
+      "title": "Melhor Estreia Independente",
+      "nominees": [
+        {
+          "id": "dressmaker",
+          "name": "Dressmaker",
+          "details": "Cozy Lives / Free Lives",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "esoteric-ebb",
+          "name": "Esoteric Ebb",
+          "details": "Christoffer Bodegård / Raw Fury",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "orbitals",
+          "name": "Orbitals",
+          "details": "Shapefarm / Kepler Interactive",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "replaced",
+          "name": "Replaced",
+          "details": "Sad Cat Studios / Coatsink, Thunderful Publishing",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "silver-pines",
+          "name": "Silver Pines",
+          "details": "Wych Elm / Team17",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-jogo-continuo",
+      "title": "Melhor Jogo Contínuo",
+      "nominees": [
+        {
+          "id": "arc-raiders",
+          "name": "Arc Raiders",
+          "details": "Embark Studios",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "final-fantasy-xiv",
+          "name": "Final Fantasy XIV",
+          "details": "Square Enix",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "fortnite",
+          "name": "Fortnite",
+          "details": "Epic Games",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "no-man-s-sky",
+          "name": "No Man's Sky",
+          "details": "Hello Games",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "the-witcher-3-wild-hunt",
+          "name": "The Witcher 3: Wild Hunt",
+          "details": "CD Projekt",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-suporte-a-comunidade",
+      "title": "Melhor Suporte à Comunidade",
+      "nominees": [
+        {
+          "id": "crimson-desert",
+          "name": "Crimson Desert",
+          "details": "Pearl Abyss",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "helldivers-ii",
+          "name": "Helldivers II",
+          "details": "Arrowhead Game Studios / Sony Interactive Entertainment",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "no-man-s-sky",
+          "name": "No Man's Sky",
+          "details": "Hello Games",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "warframe",
+          "name": "Warframe",
+          "details": "Digital Extremes",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "the-witcher-3-wild-hunt",
+          "name": "The Witcher 3: Wild Hunt",
+          "details": "CD Projekt",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-jogo-mobile",
+      "title": "Melhor Jogo Mobile",
+      "nominees": [
+        {
+          "id": "arknights-endfield",
+          "name": "Arknights: Endfield",
+          "details": "Mountain Contour / Gryphline",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "monster-hunter-outlanders",
+          "name": "Monster Hunter Outlanders",
+          "details": "TiMi Studio Group / Level Infinite",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "neverness-to-everness",
+          "name": "Neverness to Everness",
+          "details": "Hotta Studio / Perfect World Games",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "pokemon-champions",
+          "name": "Pokémon Champions",
+          "details": "The Pokémon Works / The Pokémon Company, Nintendo",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "where-winds-meet",
+          "name": "Where Winds Meet",
+          "details": "Everstone Studio / NetEase Games",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-jogo-de-vr-ar",
+      "title": "Melhor Jogo de VR/AR",
+      "nominees": [
+        {
+          "id": "forefront",
+          "name": "Forefront",
+          "details": "Triangle Factory",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "into-the-radius-2",
+          "name": "Into the Radius 2",
+          "details": "CM Immersive",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "little-nightmares-vr-altered-echoes",
+          "name": "Little Nightmares VR: Altered Echoes",
+          "details": "Iconic / Bandai Namco Entertainment",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "teenage-mutant-ninja-turtles-empire-city",
+          "name": "Teenage Mutant Ninja Turtles: Empire City",
+          "details": "Cortopia Studios / Beyond Frames",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "thief-vr-legacy-of-shadow",
+          "name": "Thief VR: Legacy of Shadow",
+          "details": "Maze Theory / Vertigo Games",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-jogo-de-acao",
+      "title": "Melhor Jogo de Ação",
+      "nominees": [
+        {
+          "id": "ace-combat-8-wings-of-theve",
+          "name": "Ace Combat 8: Wings of Theve",
+          "details": "Bandai Namco Aces / Bandai Namco Entertainment",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "gears-of-war-e-day",
+          "name": "Gears of War: E-Day",
+          "details": "The Coalition, People Can Fly / Xbox Game Studios",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "onimusha-way-of-the-sword",
+          "name": "Onimusha: Way of the Sword",
+          "details": "Capcom",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "phantom-blade-zero",
+          "name": "Phantom Blade Zero",
+          "details": "S-Game",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "saros",
+          "name": "Saros",
+          "details": "Housemarque / Sony Interactive Entertainment",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-jogo-de-acao-aventura",
+      "title": "Melhor Jogo de Ação-aventura",
+      "nominees": [
+        {
+          "id": "007-first-light",
+          "name": "007 First Light",
+          "details": "IO Interactive",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "control-resonant",
+          "name": "Control Resonant",
+          "details": "Remedy Entertainment",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "grand-theft-auto-vi",
+          "name": "Grand Theft Auto VI",
+          "details": "Rockstar Games",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "the-legend-of-zelda-ocarina-of-time",
+          "name": "The Legend of Zelda: Ocarina of Time",
+          "details": "Nintendo EPD / Nintendo",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "pragmata",
+          "name": "Pragmata",
+          "details": "Capcom",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "resident-evil-requiem",
+          "name": "Resident Evil Requiem",
+          "details": "Capcom",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-jogo-de-rpg",
+      "title": "Melhor Jogo de RPG",
+      "nominees": [
+        {
+          "id": "the-blood-of-dawnwalker",
+          "name": "The Blood of Dawnwalker",
+          "details": "Rebel Wolves / Bandai Namco Entertainment",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "final-fantasy-resonance",
+          "name": "Final Fantasy Resonance",
+          "details": "Square Enix",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "fire-emblem-fortune-s-weave",
+          "name": "Fire Emblem: Fortune's Weave",
+          "details": "Intelligent Systems / Nintendo",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "monster-hunter-stories-3-twisted-reflection",
+          "name": "Monster Hunter Stories 3: Twisted Reflection",
+          "details": "Capcom",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "trails-in-the-sky-2nd-chapter",
+          "name": "Trails in the Sky 2nd Chapter",
+          "details": "Nihon Falcom / GungHo Online Entertainment",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-jogo-de-luta",
+      "title": "Melhor Jogo de Luta",
+      "nominees": [
+        {
+          "id": "2xko",
+          "name": "2XKO",
+          "details": "Riot Games",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "avatar-legends-the-fighting-game",
+          "name": "Avatar Legends: The Fighting Game",
+          "details": "Gameplay Group International / PM Studios, Paramount Games Studio",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "invincible-vs",
+          "name": "Invincible VS",
+          "details": "Quarter Up / Skybound Games",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "marvel-tokon-fighting-souls",
+          "name": "Marvel Tōkon: Fighting Souls",
+          "details": "Arc System Works / Sony Interactive Entertainment",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "my-hero-academia-all-s-justice",
+          "name": "My Hero Academia: All's Justice",
+          "details": "Byking / Bandai Namco Entertainment",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-jogo-para-familia",
+      "title": "Melhor Jogo para Família",
+      "nominees": [
+        {
+          "id": "big-walk",
+          "name": "Big Walk",
+          "details": "House House / Panic",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "lego-batman-legacy-of-the-dark-knight",
+          "name": "Lego Batman: Legacy of the Dark Knight",
+          "details": "Traveller's Tales / Warner Bros. Games",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "nintendo-switch-sports-resort",
+          "name": "Nintendo Switch Sports Resort",
+          "details": "Nintendo",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "pokemon-pokopia",
+          "name": "Pokémon Pokopia",
+          "details": "Game Freak, Omega Force / Nintendo",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "yoshi-and-the-mysterious-book",
+          "name": "Yoshi and the Mysterious Book",
+          "details": "Good-Feel / Nintendo",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-jogo-de-simulacao-estrategia",
+      "title": "Melhor Jogo de Simulação/Estratégia",
+      "nominees": [
+        {
+          "id": "mewgenics",
+          "name": "Mewgenics",
+          "details": "Edmund McMillen, Tyler Glaiel",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "planet-zoo-2",
+          "name": "Planet Zoo 2",
+          "details": "Frontier Developments",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "pokemon-pokopia",
+          "name": "Pokémon Pokopia",
+          "details": "Game Freak, Omega Force / Nintendo",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "slay-the-spire-ii",
+          "name": "Slay the Spire II",
+          "details": "Mega Crit",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "star-wars-zero-company",
+          "name": "Star Wars Zero Company",
+          "details": "Bit Reactor, Respawn Entertainment / Electronic Arts",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-jogo-de-esporte-corrida",
+      "title": "Melhor Jogo de Esporte/Corrida",
+      "nominees": [
+        {
+          "id": "ea-sports-fc-27",
+          "name": "EA Sports FC 27",
+          "details": "EA Vancouver, EA Romania / Electronic Arts",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "forza-horizon-6",
+          "name": "Forza Horizon 6",
+          "details": "Playground Games / Xbox Game Studios",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "nintendo-switch-sports-resort",
+          "name": "Nintendo Switch Sports Resort",
+          "details": "Nintendo",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "screamer",
+          "name": "Screamer",
+          "details": "Milestone / Plaion",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "star-wars-galactic-racer",
+          "name": "Star Wars: Galactic Racer",
+          "details": "Fuse Games / Secret Mode",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-jogo-multiplayer",
+      "title": "Melhor Jogo Multiplayer",
+      "nominees": [
+        {
+          "id": "big-walk",
+          "name": "Big Walk",
+          "details": "House House / Panic",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "call-of-duty-modern-warfare-4",
+          "name": "Call of Duty: Modern Warfare 4",
+          "details": "Infinity Ward / Activision",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "gears-of-war-e-day",
+          "name": "Gears of War: E-Day",
+          "details": "The Coalition, People Can Fly / Xbox Game Studios",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "marathon",
+          "name": "Marathon",
+          "details": "Bungie",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "meccha-chameleon",
+          "name": "Meccha Chameleon",
+          "details": "Lemorion 1224",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "orbitals",
+          "name": "Orbitals",
+          "details": "Shapefarm / Kepler Interactive",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "inovacao-em-acessibilidade",
+      "title": "Inovação em Acessibilidade",
+      "nominees": [
+        {
+          "id": "assassin-s-creed-black-flag-resynced",
+          "name": "Assassin's Creed Black Flag Resynced",
+          "details": "Ubisoft Singapore / Ubisoft",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "forza-horizon-6",
+          "name": "Forza Horizon 6",
+          "details": "Playground Games / Xbox Game Studios",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "gears-of-war-e-day",
+          "name": "Gears of War: E-Day",
+          "details": "The Coalition, People Can Fly / Xbox Game Studios",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "marvel-s-wolverine",
+          "name": "Marvel's Wolverine",
+          "details": "Insomniac Games / Sony Interactive Entertainment",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "rhythm-heaven-groove",
+          "name": "Rhythm Heaven Groove",
+          "details": "Nintendo EPD / Nintendo",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "jogo-mais-aguardado",
+      "title": "Jogo Mais Aguardado",
+      "nominees": [
+        {
+          "id": "fable",
+          "name": "Fable",
+          "details": "Playground Games / Xbox Game Studios",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "final-fantasy-vii-revelation",
+          "name": "Final Fantasy VII Revelation",
+          "details": "Square Enix",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "god-of-war-laufey",
+          "name": "God of War Laufey",
+          "details": "Santa Monica Studio / Sony Interactive Entertainment",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "resident-evil-veronica",
+          "name": "Resident Evil Veronica",
+          "details": "Capcom",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "the-witcher-iv",
+          "name": "The Witcher IV",
+          "details": "CD Projekt Red / CD Projekt",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-criacao-de-usuarios",
+      "title": "Melhor Criação de Usuários",
+      "nominees": [
+        {
+          "id": "a-dream-of-silence-revamped",
+          "name": "A Dream of Silence ReVamped",
+          "details": "Lizardpunk (Baldur's Gate 3)",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "create-aeronautics",
+          "name": "Create Aeronautics",
+          "details": "Simulated Team (Minecraft)",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "nopixel-v",
+          "name": "nopixel V",
+          "details": "Nopixel Studios (Grand Theft Auto Online)",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "star-wars-droid-tycoon",
+          "name": "Star Wars Droid Tycoon",
+          "details": "FOAD (Fortnite)",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "ttk",
+          "name": "TTK",
+          "details": "Sable Digital (Roblox)",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-adaptacao",
+      "title": "Melhor Adaptação",
+      "nominees": [
+        {
+          "id": "cyberpunk-edgerunners-2",
+          "name": "Cyberpunk: Edgerunners 2",
+          "details": "CD Projekt Red, Trigger / Netflix; baseada em Cyberpunk 2077 da CD Projekt",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "fallout-serie-de-televisao",
+          "name": "Fallout (série de televisão)",
+          "details": "Kilter Films, Bethesda Game Studios / Amazon MGM Studios; baseada em Fallout da Bethesda Softworks",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "mortal-kombat-ii",
+          "name": "Mortal Kombat II",
+          "details": "New Line Cinema, Atomic Monster / Warner Bros. Pictures; baseado em Mortal Kombat da Midway Games",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "resident-evil",
+          "name": "Resident Evil",
+          "details": "Columbia Pictures / Sony Pictures Releasing; baseado em Resident Evil da Capcom",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "the-super-mario-galaxy-movie-filme-de-animacao",
+          "name": "The Super Mario Galaxy Movie (filme de animação)",
+          "details": "Illumination, Nintendo / Universal Pictures; baseado em Mario da Nintendo",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-jogo-de-e-sports",
+      "title": "Melhor Jogo de E-Sports",
+      "nominees": [
+        {
+          "id": "counter-strike-2",
+          "name": "Counter-Strike 2",
+          "details": "Valve",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "dota-2",
+          "name": "Dota 2",
+          "details": "Valve",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "league-of-legends",
+          "name": "League of Legends",
+          "details": "Riot Games",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "mobile-legends-bang-bang",
+          "name": "Mobile Legends: Bang Bang",
+          "details": "Moonton",
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "valorant",
+          "name": "Valorant",
+          "details": "Riot Games",
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-jogador-de-e-sports",
+      "title": "Melhor Jogador de E-Sports",
+      "nominees": [
+        {
+          "id": "jung-chovy-ji-hoon",
+          "name": "Jung \"Chovy\" Ji-hoon",
+          "details": null,
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "danil-donk-kryshkovets",
+          "name": "Danil \"donk\" Kryshkovets",
+          "details": null,
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "roberto-erde-lobos",
+          "name": "Roberto \"erde\" Lobos",
+          "details": null,
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "ilya-yatoro-mulyarchuk",
+          "name": "Ilya \"Yatoro\" Mulyarchuk",
+          "details": null,
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "mathieu-zywoo-herbaut",
+          "name": "Mathieu \"ZywOo\" Herbaut",
+          "details": null,
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "melhor-time-de-e-sports",
+      "title": "Melhor Time de E-Sports",
+      "nominees": [
+        {
+          "id": "gen-g-league-of-legends",
+          "name": "Gen.G (League of Legends)",
+          "details": null,
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "loud-valorant",
+          "name": "Loud (Valorant)",
+          "details": null,
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "team-falcons-counter-strike-2",
+          "name": "Team Falcons (Counter-Strike 2)",
+          "details": null,
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "team-falcons-rocket-league",
+          "name": "Team Falcons (Rocket League)",
+          "details": null,
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "team-spirit-dota-2",
+          "name": "Team Spirit (Dota 2)",
+          "details": null,
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "team-vitality-counter-strike-2",
+          "name": "Team Vitality (Counter-Strike 2)",
+          "details": null,
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    },
+    {
+      "id": "criador-de-conteudo-do-ano",
+      "title": "Criador de Conteúdo do Ano",
+      "nominees": [
+        {
+          "id": "cdwag",
+          "name": "CDwag",
+          "details": null,
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "cellbit",
+          "name": "Cellbit",
+          "details": null,
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "ishowspeed",
+          "name": "IShowSpeed",
+          "details": null,
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "lilsimsie",
+          "name": "Lilsimsie",
+          "details": null,
+          "winner": false,
+          "image_url": null
+        },
+        {
+          "id": "ohnepixel",
+          "name": "OhnePixel",
+          "details": null,
+          "winner": false,
+          "image_url": null
+        }
+      ],
+      "winner_id": null
+    }
+  ]
 }
