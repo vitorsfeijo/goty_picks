@@ -18,13 +18,13 @@ web/src/
 ├── hooks/                      # Camada de lógica e estado assíncrono
 │   ├── useEditions.ts          # Carregamento do manifesto e JSONs de cada ano
 │   ├── useBallot.ts            # Gerenciamento de votos, progresso e sync local/nuvem
-│   ├── useAuth.ts              # Sessão de usuário e login (Google, Discord, GitHub, E-mail)
+│   ├── useAuth.ts              # Sessão de usuário e login por magic link (e-mail)
 │   ├── useEditionLifecycle.ts  # Override do status da edição vindo do Supabase
 │   ├── useLeaderboard.ts       # Chamada da RPC do Leaderboard
 │   └── useCommunityVotes.ts    # Chamada da RPC da distribuição agregada
 ├── components/                 # Componentes de interface do usuário (UI)
 │   ├── Navbar.tsx              # Barra superior, seletor de anos, contador e badges
-│   ├── AuthButton.tsx          # Botão e modal com 1-clique OAuth e Magic Link
+│   ├── AuthButton.tsx          # Botão "Entrar" da navbar com painel de Magic Link
 │   ├── ProfileAvatar.tsx       # Avatar com foto ou iniciais do usuário
 │   ├── CategoryCard.tsx        # Card expansível com os indicados de cada categoria
 │   ├── NomineeItem.tsx         # Item individual selecionável/votável
@@ -75,7 +75,6 @@ Responsável pela experiência de votação:
 ### 3.2. `useAuth()`
 - Fornece:
   - `user`: Dados do usuário logado (email, ID, metadata).
-  - `signInWithOAuth(provider)`: Executa `supabase.auth.signInWithOAuth` para `'google'`, `'discord'` ou `'github'`.
   - `sendMagicLink(email)`: Envia link de acesso sem senha por e-mail via `supabase.auth.signInWithOtp`.
   - `signOut()`: Limpa a sessão.
 
@@ -92,12 +91,13 @@ Responsável pela experiência de votação:
 ## 4. Componentes Chave
 
 ### 4.1. `AuthButton.tsx`
+- Fica no canto direito da `Navbar` (prop `authSlot`), visível em todas as abas.
 - Se o Supabase não estiver configurado (sem credenciais), exibe o indicativo gracioso `"Modo local"`.
 - Quando configurado e deslogado:
-  - Exibe o botão chamativo `"Entrar para salvar"`.
-  - Abre popover com opções de 1 clique: **Google**, **Discord**, **GitHub** e a opção colapsável de **Magic Link por e-mail**.
+  - Exibe o botão em destaque `"Entrar"` (âmbar, preenchido).
+  - Abre um painel com o formulário de **Magic Link por e-mail**; fecha ao clicar fora ou com `Esc`.
 - Quando autenticado:
-  - Exibe o e-mail ou nome com botão de logout rápido.
+  - Exibe o nome (ou o início do e-mail) com botão de logout rápido.
 
 ### 4.2. `CategoryStatsTable.tsx`
 - Exibe o card de total de palpites reais (com badge *Supabase Live*).

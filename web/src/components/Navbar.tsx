@@ -12,6 +12,7 @@ interface NavbarProps {
   totalCategories: number;
   status?: EditionStatus;
   currentYear?: number; // the most recent / "official" bolão year
+  authSlot?: React.ReactNode; // login / account control, shown on every tab
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -23,7 +24,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   totalVoted,
   totalCategories,
   status,
-  currentYear
+  currentYear,
+  authSlot
 }) => {
   const getStatusBadge = (s?: EditionStatus) => {
     if (s === 'concluded') {
@@ -31,13 +33,13 @@ export const Navbar: React.FC<NavbarProps> = ({
       const isRetrospective = selectedYear !== null && selectedYear < (currentYear ?? 2026);
       if (isRetrospective) {
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-500/10 text-violet-400 border border-violet-500/20">
+          <span className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap bg-violet-500/10 text-violet-400 border border-violet-500/20">
             🎮 Retrospectivo
           </span>
         );
       }
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+        <span className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
           Concluído
         </span>
@@ -46,7 +48,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     switch (s) {
       case 'locked':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20">
+          <span className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap bg-rose-500/10 text-rose-400 border border-rose-500/20">
             <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
             Encerrado
           </span>
@@ -54,7 +56,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       case 'open':
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+          <span className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap bg-amber-500/10 text-amber-400 border border-amber-500/20">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
             Votação Aberta
           </span>
@@ -68,13 +70,14 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center justify-between h-16 sm:h-20">
           
           {/* Logo & Brand */}
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-300 flex items-center justify-center shadow-lg shadow-amber-500/20">
-              <Trophy className="w-5 h-5 text-black font-bold" />
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-300 flex items-center justify-center shadow-lg shadow-amber-500/20">
+              <Trophy className="w-4 h-4 sm:w-5 sm:h-5 text-black font-bold" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="font-cinzel text-lg sm:text-xl font-bold tracking-wider text-slate-100">
+              {/* On phones the status badge drops below the name to leave room for the login button */}
+              <div className="flex flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:gap-2">
+                <span className="font-cinzel text-base sm:text-xl font-bold tracking-wider text-slate-100 whitespace-nowrap">
                   GOTY <span className="text-amber-400">PICKS</span>
                 </span>
                 {activeTab !== 'goty' && getStatusBadge(status)}
@@ -86,11 +89,11 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Year Selector & Progress Pill */}
-          <div className="flex items-center gap-3 sm:gap-4">
-            {activeTab === 'goty' ? <span className="rounded-lg border border-violet-500/20 bg-violet-500/10 px-3 py-2 text-xs text-violet-300">Todos os anos</span> : <>
+          <div className="flex items-center gap-2 sm:gap-4">
+            {activeTab === 'goty' ? <span className="rounded-lg border border-violet-500/20 bg-violet-500/10 px-3 py-2 text-xs text-violet-300 whitespace-nowrap">Todos os anos</span> : <>
             {/* Year Selector Dropdown */}
-            <div className="relative flex items-center bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-sm">
-              <Calendar className="w-4 h-4 text-amber-400 mr-2" />
+            <div className="relative flex items-center bg-slate-900 border border-slate-800 rounded-lg px-2 sm:px-2.5 py-1.5 text-sm">
+              <Calendar className="hidden sm:block w-4 h-4 text-amber-400 mr-2" />
               <select
                 aria-label="Edição do The Game Awards"
                 value={selectedYear || ''}
@@ -113,6 +116,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               </span>
             </div>
             </>}
+
+            {authSlot}
           </div>
         </div>
 
