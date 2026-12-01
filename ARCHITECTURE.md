@@ -163,7 +163,7 @@ stateDiagram-v2
 
 | Phase | Description | User Capabilities |
 | :--- | :--- | :--- |
-| **1. OPEN** | Nominations are published. | Users can create/edit their predictions. Community stats show pick trends (anonymized or hidden until lock). |
+| **1. OPEN** | Nominations are published. | Users can create/edit their predictions. Ballots are public: community stats and who picked what update live. |
 | **2. LOCKED** | Voting deadline passed (ceremony begins). | Predictions are frozen. Ballots become public for transparency. Live tracking as awards are announced. |
 | **3. CONCLUDED** | All winners are verified. | Full Leaderboard, personal scorecards, and year-end analytics dashboard unlocked. |
 

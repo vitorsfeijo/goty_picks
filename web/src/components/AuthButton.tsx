@@ -203,6 +203,9 @@ export function AuthButton({ configured, loading, email, displayName, onSendMagi
                 {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Mail className="w-4 h-4" />}
                 Enviar link de acesso
               </button>
+              <p className="text-[11px] text-slate-500">
+                Abra o link neste mesmo navegador para levar as escolhas que você já fez para a sua conta.
+              </p>
               {status?.kind === 'error' && <p className="text-xs text-rose-300">{status.text}</p>}
             </form>
           )}

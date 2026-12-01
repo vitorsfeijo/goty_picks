@@ -128,6 +128,18 @@ export type Database = {
           total_votes: number;
         }[];
       };
+      get_edition_ballots: {
+        Args: {
+          p_year: number;
+        };
+        Returns: {
+          user_id: string;
+          display_name: string;
+          avatar_url: string | null;
+          picks: Record<string, string>;
+          updated_at: string | null;
+        }[];
+      };
       get_leaderboard: {
         Args: {
           p_year: number;

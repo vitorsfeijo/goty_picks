@@ -10,7 +10,7 @@ Este documento detalha a implementação do backend no diretório **`supabase/`*
 supabase/
 ├── config.toml                     # Configuração da CLI do Supabase local
 ├── seed.sql                        # Carga inicial para testes locais
-├── schema_full.sql                 # Script consolidado com todas as 8 migrations para setup rápido
+├── schema_full.sql                 # Script consolidado com todas as 9 migrations para setup rápido
 ├── migrations/                     # Histórico append-only de migrations SQL
 │   ├── 20260905000100_extensions.sql
 │   ├── 20260905000200_profiles.sql
@@ -19,7 +19,8 @@ supabase/
 │   ├── 20260905000500_rls.sql
 │   ├── 20260905000600_statistics.sql
 │   ├── 20260906000100_edition_results_rls.sql
-│   └── 20260906000200_retrospective_voting.sql
+│   ├── 20260906000200_retrospective_voting.sql
+│   └── 20261201000100_public_ballots.sql
 └── functions/                      # Edge Functions TypeScript/Deno
     └── README.md                   # Documentação e roadmap para Edge Functions
 ```
@@ -73,8 +74,9 @@ O RLS garante que nenhuma ação indevida possa ser feita pelo cliente, mesmo qu
    - Validação por função `is_edition_open(year)`: O PostgreSQL rejeita a alteração se a edição estiver `'locked'` ou se o relógio passou de `votes_close_at`.
    - **Votação Retrospectiva**: A migration `20260906000200` ajustou a função para que edições `'concluded'` anteriores permitam votos recreativos contínuos.
 3. **`votes` (Leitura / Privacidade)**:
-   - Enquanto a edição está `'open'`, o usuário só pode ler seus próprios votos.
-   - Quando a edição passa para `'locked'` ou `'concluded'`, os votos tornam-se públicos (`are_ballots_public(year)`) para transparência do bolão.
+   - Os votos de todas as edições são públicos, inclusive enquanto a edição está `'open'` (`are_ballots_public(year)`), para que todos acompanhem ao vivo quem escolheu o quê.
+   - A migration `20261201000100` fez essa mudança; antes, os votos só ficavam públicos a partir de `'locked'`.
+   - As regras de escrita não mudaram: cada pessoa só altera o próprio voto, e só enquanto a edição aceita votos.
 
 ---
 
@@ -93,6 +95,13 @@ Para evitar carregar milhares de linhas brutas de votos no navegador, o cálculo
 ### 4.2. `get_community_votes_distribution(p_year INT)`
 - **Objetivo**: Retorna a contagem agregada de votos por jogo em cada categoria.
 - **Lógica Interna**:
-  - Verifica se a edição já foi congelada ou concluída.
+  - Verifica se os votos da edição são públicos (`are_ballots_public`).
   - Executa `group by category_id, nominee_id` e retorna `total_votes`.
-  - Usado pelo componente `CategoryStatsTable` para renderizar as barras de porcentagem reais.
+  - Usado pela aba **Jogo do Ano** para somar os votos de todas as edições.
+
+### 4.3. `get_edition_ballots(p_year INT)`
+- **Objetivo**: Lista quem votou no quê em uma edição: uma linha por pessoa, com `display_name`, `avatar_url` e `picks` (objeto `categoria → indicado`).
+- **Lógica Interna**:
+  - Verifica se os votos da edição são públicos (`are_ballots_public`).
+  - Agrupa os votos por pessoa com `jsonb_object_agg(category_id, nominee_id)`.
+  - Usado pela aba **Comunidade** (por categoria e por pessoa) e pelo destaque da edição aberta na aba **Jogo do Ano**.

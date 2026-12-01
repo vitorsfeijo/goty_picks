@@ -48,7 +48,7 @@ Cada edição anual passa por três estados fundamentais:
 
 1. **`open`** (Ex: TGA 2026 antes da cerimônia):
    - Os usuários podem votar livremente e alterar seus palpites.
-   - Os votos individuais ficam privados.
+   - Os votos são públicos: todos veem ao vivo quem escolheu o quê nas abas Comunidade e Jogo do Ano.
 2. **`locked`** (Durante a cerimônia):
    - Nenhum voto pode ser inserido ou alterado (garantido tanto pela UI quanto pelo RLS no PostgreSQL).
    - Os palpites tornam-se públicos para transparência da competição.
@@ -63,11 +63,14 @@ Cada edição anual passa por três estados fundamentais:
 
 1. **Visitante Não Autenticado**:
    - Vota normalmente na interface.
-   - Os palpites são salvos no `localStorage` do navegador (`goty_picks_votes_<ano>`).
+   - Os palpites são salvos no `localStorage` do navegador (`goty_picks_ballot_<ano>`).
 2. **Login do Usuário**:
    - Ao fazer login (via Discord, GitHub ou Magic Link por e-mail), o hook `useBallot` detecta a transição.
-   - Faz um merge inteligente: votos do localStorage que não existiam na nuvem são enviados via `upsert` para o Supabase.
+   - Faz um merge inteligente de **todas** as edições guardadas no navegador: votos do localStorage que não existiam na nuvem são enviados via `upsert` para o Supabase (em conflito, vale o da nuvem).
+   - O link do e-mail precisa ser aberto no mesmo navegador em que as escolhas foram feitas, porque o `localStorage` é de cada navegador.
    - Os votos salvos no banco passam a ser sincronizados em qualquer dispositivo do usuário.
+3. **Logout**:
+   - As escolhas guardadas no navegador são apagadas, para não passarem para a próxima conta que entrar no mesmo aparelho.
 
 ---
 

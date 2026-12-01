@@ -1,16 +1,59 @@
 import { useMemo, useState } from 'react';
-import { Heart, Trophy, Loader2, Eye, Search } from 'lucide-react';
+import { Heart, Trophy, Loader2, Eye, Search, RefreshCw } from 'lucide-react';
 import type { EditionSummary } from '../types';
 import { useGotyHistory } from '../hooks/useGotyHistory';
+import { useEditionBallots } from '../hooks/useEditionBallots';
 import { computeGotyStats } from '../utils/gotyStats';
+import { votersByNominee, type PlayerBallot } from '../utils/communityBallots';
+import { VoterChips } from './VoterChips';
 
-export function GotyStatsView({ editions, onChooseYear }: { editions: EditionSummary[]; onChooseYear: (year: number) => void }) {
+type GotyYear = ReturnType<typeof computeGotyStats>['years'][number];
+
+/** The edition still being voted on: GOTY nominees with live counts and who picked each. */
+function LiveGotyCard({ year, ballots, loading, onRefresh, onChoose, currentUserId }: {
+  year: GotyYear; ballots?: PlayerBallot[]; loading: boolean; onRefresh: () => void; onChoose: () => void; currentUserId?: string;
+}) {
+  const voters = ballots ? votersByNominee(ballots, year.categoryId) : {};
+  // Counts come from the ballots when available, so they always match the names shown.
+  const nominees = year.nominees
+    .map(n => ({ ...n, count: ballots ? (voters[n.id]?.length ?? 0) : n.count }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'pt-BR'));
+  const total = nominees.reduce((sum, n) => sum + n.count, 0);
+  return <section aria-label={`Jogo do Ano ${year.year} ao vivo`} className="rounded-3xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-slate-900/60 to-violet-500/10 p-5 sm:p-6">
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/20 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-300"><span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />Votação aberta</span>
+        <h2 className="font-cinzel text-2xl font-bold mt-2">Jogo do Ano {year.year}</h2>
+        <p className="text-xs text-slate-400 mt-1">{total === 1 ? '1 pessoa já escolheu' : `${total} pessoas já escolheram`} · acompanhe quem escolheu cada jogo</p>
+      </div>
+      <div className="flex shrink-0 gap-2">
+        <button type="button" onClick={onRefresh} disabled={loading} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-300 hover:border-violet-400 disabled:opacity-60 cursor-pointer"><RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />Atualizar</button>
+        <button type="button" onClick={onChoose} className="rounded-xl bg-amber-500 px-3 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400 cursor-pointer">Fazer minha escolha →</button>
+      </div>
+    </div>
+    <div className="mt-6 space-y-4">{nominees.map(n => {
+      const percentage = total ? Math.round(n.count / total * 100) : 0;
+      return <div key={n.id}>
+        <div className="flex justify-between gap-3 text-sm"><span className="text-slate-100">{n.name}</span><span className="shrink-0 text-amber-300">{n.count} · {percentage}%</span></div>
+        <div className="mt-1.5 h-2 rounded-full bg-slate-800"><div className="h-full rounded-full bg-amber-400" style={{ width: `${percentage}%` }} /></div>
+        <VoterChips voters={voters[n.id] ?? []} currentUserId={currentUserId} max={10} />
+      </div>;
+    })}</div>
+  </section>;
+}
+
+export function GotyStatsView({ editions, onChooseYear, currentUserId }: { editions: EditionSummary[]; onChooseYear: (year: number) => void; currentUserId?: string }) {
   const { data, loading, failedYears, retry } = useGotyHistory(editions);
   const stats = useMemo(() => computeGotyStats(data), [data]);
   const [showOfficial, setShowOfficial] = useState(false);
   const [search, setSearch] = useState('');
+  const liveYear = editions.find(e => e.status === 'open' && e.categories_count > 0)?.year;
+  const live = useEditionBallots(liveYear);
   if (loading) return <div role="status" className="flex items-center justify-center gap-3 py-24 text-slate-400"><Loader2 className="w-5 h-5 animate-spin" />Reunindo todas as edições...</div>;
-  const years = stats.years.filter(y => `${y.year} ${y.nominees.map(n => n.name).join(' ')}`.toLocaleLowerCase().includes(search.toLocaleLowerCase()));
+  const liveStats = stats.years.find(y => y.year === liveYear);
+  const years = stats.years
+    .filter(y => y.year !== liveStats?.year)
+    .filter(y => `${y.year} ${y.nominees.map(n => n.name).join(' ')}`.toLocaleLowerCase().includes(search.toLocaleLowerCase()));
   const availableYears = stats.years.filter(y => y.available).length;
   return <div className="space-y-8">
     <div>
@@ -22,6 +65,14 @@ export function GotyStatsView({ editions, onChooseYear }: { editions: EditionSum
       {failedYears.length > 0 && <p>Não foi possível carregar as edições: {failedYears.join(', ')}. O resumo inclui apenas as edições carregadas.</p>}
       <button onClick={retry} className="mt-2 underline">Tentar novamente</button>
     </div>}
+    {liveStats && <LiveGotyCard
+      year={liveStats}
+      ballots={live.ballots}
+      loading={live.loading}
+      onRefresh={live.refresh}
+      onChoose={() => onChooseYear(liveStats.year)}
+      currentUserId={currentUserId}
+    />}
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       {[[stats.totalVotes, 'votos da comunidade'], [availableYears, 'edições com dados da comunidade']].map(([value, label]) => <div key={label} className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5"><p className="text-2xl font-bold text-violet-300">{value}</p><p className="text-xs text-slate-400 mt-1">{label}</p></div>)}
     </div>

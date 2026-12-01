@@ -138,7 +138,8 @@ python -m unittest discover tests
 2. Um processo administrativo cria a edição no Supabase com status `open` e um
    prazo em `votes_close_at`.
 3. Usuários autenticados salvam seus votos; o RLS aceita mudanças apenas antes
-   do prazo.
+   do prazo. Os votos são públicos desde o início: as abas Comunidade e Jogo do
+   Ano mostram ao vivo quem escolheu o quê.
 4. A administração altera o status para `locked` na cerimônia e, ao final,
    publica os vencedores como `concluded`.
 5. A Edge Function `sync-edition-results` sincroniza os IDs vencedores para que
