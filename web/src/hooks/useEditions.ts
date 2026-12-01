@@ -25,8 +25,10 @@ export function useEditions() {
           const params = new URLSearchParams(window.location.search);
           const urlYear = Number(params.get('year'));
           const found = data.find((e) => e.year === urlYear);
-          const latestRetrospective = [...data].sort((a, b) => b.year - a.year).find(e => e.status === 'concluded' && e.categories_count > 0);
-          setSelectedYear(found ? found.year : (latestRetrospective ?? data[0]).year);
+          // Open on the newest edition that already has nominees (the current bolão),
+          // skipping a future edition whose nominees are not out yet.
+          const latestWithNominees = [...data].sort((a, b) => b.year - a.year).find(e => e.categories_count > 0);
+          setSelectedYear(found ? found.year : (latestWithNominees ?? data[0]).year);
         }
       } catch (err: any) {
         console.error('Error loading editions:', err);
