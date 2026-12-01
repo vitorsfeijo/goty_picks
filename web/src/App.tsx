@@ -6,6 +6,7 @@ import { useProfile } from './hooks/useProfile';
 import { useEditionLifecycle } from './hooks/useEditionLifecycle';
 import { Navbar } from './components/Navbar';
 import { AuthButton } from './components/AuthButton';
+import { clearLocalBallots } from './utils/localBallots';
 import { CategoryCard } from './components/CategoryCard';
 import { BallotProgress } from './components/BallotProgress';
 import { StatsView } from './components/StatsView';
@@ -34,6 +35,11 @@ export const App: React.FC = () => {
   const { configured, loading: authLoading, user, sendMagicLink, signInWithOAuth, signOut } = useAuth();
   const { profile } = useProfile(user);
   const userDisplayName = profile?.displayName || user?.user_metadata?.full_name || user?.user_metadata?.name || user?.email?.split('@')[0];
+  const userAvatarUrl = profile?.avatarUrl ?? null;
+  const currentPlayer = useMemo(
+    () => (user ? { userId: user.id, displayName: userDisplayName || 'Você', avatarUrl: userAvatarUrl } : null),
+    [user?.id, userDisplayName, userAvatarUrl]
+  );
   const databaseStatus = useEditionLifecycle(currentEdition?.year, currentEdition?.status);
   const activeEdition = currentEdition && databaseStatus
     ? { ...currentEdition, status: databaseStatus }
@@ -103,7 +109,11 @@ export const App: React.FC = () => {
             displayName={userDisplayName}
             onSendMagicLink={sendMagicLink}
             onSignInWithOAuth={signInWithOAuth}
-            onSignOut={signOut}
+            onSignOut={async () => {
+              // Clear first so the signed-out screen does not show this account's picks.
+              clearLocalBallots();
+              await signOut();
+            }}
           />
         }
       />
@@ -111,7 +121,7 @@ export const App: React.FC = () => {
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {activeTab === 'goty' ? (
-          <GotyStatsView editions={editions} onChooseYear={year => { setSelectedYear(year); setActiveTab('ballot'); }} />
+          <GotyStatsView editions={editions} currentUserId={user?.id} onChooseYear={year => { setSelectedYear(year); setActiveTab('ballot'); }} />
         ) : loading ? (
           <div className="flex flex-col items-center justify-center py-32 space-y-4">
             <Loader2 className="w-10 h-10 text-amber-400 animate-spin" />
@@ -251,8 +261,11 @@ export const App: React.FC = () => {
             {/* TAB: Estatísticas & Vencedores */}
             {activeTab === 'stats' && (
               <StatsView
+                key={activeEdition!.year}
                 edition={activeEdition!}
                 votes={votes}
+                currentPlayer={currentPlayer}
+                configured={configured}
               />
             )}
 

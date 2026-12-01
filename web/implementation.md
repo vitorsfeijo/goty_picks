@@ -21,7 +21,8 @@ web/src/
 │   ├── useAuth.ts              # Sessão de usuário e login (Discord, GitHub, E-mail)
 │   ├── useEditionLifecycle.ts  # Override do status da edição vindo do Supabase
 │   ├── useLeaderboard.ts       # Chamada da RPC do Leaderboard
-│   └── useCommunityVotes.ts    # Chamada da RPC da distribuição agregada
+│   ├── useGotyHistory.ts       # JSONs + distribuição de votos de todas as edições (aba Jogo do Ano)
+│   └── useEditionBallots.ts    # Quem votou no quê em uma edição (RPC get_edition_ballots)
 ├── components/                 # Componentes de interface do usuário (UI)
 │   ├── Navbar.tsx              # Barra superior, seletor de anos, contador e badges
 │   ├── AuthButton.tsx          # Botão "Entrar" da navbar com painel de Discord, GitHub e Magic Link
@@ -29,7 +30,10 @@ web/src/
 │   ├── CategoryCard.tsx        # Card expansível com os indicados de cada categoria
 │   ├── NomineeItem.tsx         # Item individual selecionável/votável
 │   ├── BallotProgress.tsx      # Barra de progresso, botão de limpar e compartilhar
-│   ├── StatsView.tsx           # Visão geral de estatísticas da edição
+│   ├── StatsView.tsx           # Aba Comunidade: escolhas de todos, por categoria ou por pessoa
+│   ├── PlayersView.tsx         # Lista de participantes e a cédula completa de cada um
+│   ├── VoterChips.tsx          # Nomes de quem escolheu cada indicado
+│   ├── GotyStatsView.tsx       # Aba Jogo do Ano: edição aberta ao vivo + histórico
 │   ├── ScoreSummary.tsx        # Card de desempenho individual (acertos, erros, acurácia)
 │   ├── CategoryStatsTable.tsx  # Tabela com barras de porcentagem de votos da comunidade
 │   └── LeaderboardView.tsx     # Pódio Top 3 e ranking geral pesquisável
@@ -83,9 +87,16 @@ Responsável pela experiência de votação:
 - Quando a edição está concluída (`status === 'concluded'`), chama a RPC `get_leaderboard`.
 - Identifica a posição do usuário logado (`userEntry`) para destacar no topo da tela.
 
-### 3.4. `useCommunityVotes(year, status)`
-- Busca os dados de agregação via RPC `get_community_votes_distribution`.
-- Alimenta o cálculo de estatísticas da comunidade com dados 100% reais do banco.
+### 3.4. `useEditionBallots(year)`
+- Busca quem votou no quê via RPC `get_edition_ballots` (uma linha por pessoa, paginada de 1000 em 1000).
+- Os votos são públicos em todas as fases, então funciona também com a edição aberta.
+- A aba Comunidade troca a cédula da própria pessoa logada pelas escolhas atuais dela, para que um voto novo apareça na hora.
+
+### 3.5. Escolhas antes do login (`utils/localBallots.ts`)
+- Sem login, as escolhas ficam no `localStorage` (`goty_picks_ballot_<ano>`).
+- No login, `useBallot` envia as escolhas de **todas** as edições guardadas no navegador, não só a da tela. Em conflito, vale o que já estava na conta.
+- Cada edição é enviada separadamente; se uma for recusada (por exemplo, edição já encerrada), as outras seguem e o erro da edição na tela é mostrado.
+- Ao sair da conta, as escolhas guardadas no navegador são apagadas, para não passarem para a próxima pessoa que entrar no mesmo aparelho.
 
 ---
 
@@ -100,13 +111,15 @@ Responsável pela experiência de votação:
 - Quando autenticado:
   - Exibe o nome (ou o início do e-mail) com botão de logout rápido.
 
-### 4.2. `CategoryStatsTable.tsx`
-- Exibe o card de total de palpites reais (com badge *Supabase Live*).
-- Se houver votos computados:
-  - Destaca o card da **Mais Acertada** e da **Maior Zebra**.
-  - Exibe barras de progresso proporcionais para cada jogo indicado.
-- Se não houver votos ainda na edição:
-  - Exibe estado limpo e informativo convidando a votar, sem números fictícios.
+### 4.2. `StatsView.tsx` e `CategoryStatsTable.tsx` (aba Comunidade)
+- Mostra quantas pessoas votaram e quantas escolhas foram feitas, com botão **Atualizar**.
+- **Por categoria**: barras de porcentagem de cada indicado e, embaixo, os nomes de quem o escolheu. Clicar em um nome abre a cédula da pessoa.
+- **Por pessoa**: lista de participantes com busca; cada um mostra quantas categorias preencheu e quantas escolhas tem em comum com você, e abre a cédula completa.
+- Se não houver votos ainda na edição, exibe um estado limpo convidando a votar, sem números fictícios.
+
+### 4.3. `GotyStatsView.tsx` (aba Jogo do Ano)
+- Quando há uma edição aberta com indicados, mostra no topo o **Jogo do Ano ao vivo**: contagem de cada indicado e quem o escolheu.
+- Abaixo, a soma histórica e o resumo ano a ano, incluindo os votos da edição aberta.
 
 ### 4.3. `LeaderboardView.tsx`
 - **Pódio (Top 3)**: Cards com medalhas dourada, prateada e bronze, integrados ao `ProfileAvatar`.

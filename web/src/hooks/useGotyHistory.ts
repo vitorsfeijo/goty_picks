@@ -23,7 +23,8 @@ export function useGotyHistory(editions: EditionSummary[]) {
         if (!response.ok) throw new Error(String(summary.year));
         const edition: Edition = await response.json();
         let distribution: GotyYearInput['distribution'];
-        if (supabase && summary.status !== 'open') {
+        // Ballots are public in every phase, so open editions count live too.
+        if (supabase) {
           try {
             const result = await supabase.rpc('get_community_votes_distribution', { p_year: summary.year });
             if (!result.error) distribution = result.data ?? [];

@@ -69,6 +69,26 @@ describe('cloud synchronization', () => {
     expect(result.current.votes).toEqual({ goty: 'alpha', art: 'beta' });
     expect(upsert).toHaveBeenCalledWith([{ user_id: 'player', year: 2025, category_id: 'art', nominee_id: 'beta' }], { onConflict: 'user_id,year,category_id' });
   });
+  it('reports picks made before sign-in that could not reach the account', async () => {
+    localStorage.setItem(key, JSON.stringify({ art: 'beta' }));
+    const { upsert } = mockCloud([]);
+    upsert.mockResolvedValueOnce({ error: { message: 'row-level security' } });
+    const { result } = renderHook(() => useBallot(edition, user));
+    await waitFor(() => expect(result.current.saveStatus).toBe('error'));
+    expect(result.current.syncError).toContain('antes do login');
+    expect(result.current.votes).toEqual({ art: 'beta' });
+    expect(JSON.parse(localStorage.getItem(key)!)).toEqual({ art: 'beta' });
+  });
+  it('moves picks cached for other editions into the account on sign-in', async () => {
+    localStorage.setItem('goty_picks_ballot_2024', JSON.stringify({ goty: 'zeta' }));
+    const { upsert } = mockCloud([]);
+    const { result } = renderHook(() => useBallot(edition, user));
+    await waitFor(() => expect(result.current.saveStatus).toBe('saved'));
+    await waitFor(() => expect(upsert).toHaveBeenCalledWith(
+      [{ user_id: 'player', year: 2024, category_id: 'goty', nominee_id: 'zeta' }],
+      { onConflict: 'user_id,year,category_id' }
+    ));
+  });
   it('does not upload pending votes to a locked edition', async () => {
     localStorage.setItem(key, JSON.stringify({ goty: 'alpha' }));
     const { upsert } = mockCloud([]);
