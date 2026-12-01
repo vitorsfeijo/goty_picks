@@ -21,7 +21,7 @@ flowchart TD
     end
 
     subgraph BaaS ["Backend as a Service (BaaS)"]
-        WebApp <-->|"Email Login (magic link)"| Auth["Supabase / Firebase Auth"]
+        WebApp <-->|"Discord / GitHub / Email Login"| Auth["Supabase / Firebase Auth"]
         WebApp <-->|"Save / Query Picks"| DB[("PostgreSQL / Firestore")]
     end
 ```
@@ -35,7 +35,7 @@ flowchart TD
    - Interactive user interface to view categories, nominees, and submit predictions/picks.
    - Statically hosted via **GitHub Pages**.
 3. **Authentication and Database (Supabase / Firebase)**:
-   - Handles user authentication (passwordless email magic link only).
+   - Handles user authentication (OAuth via Discord or GitHub, or passwordless email magic link).
    - Securely stores user votes and picks using Row Level Security (RLS) policies.
 4. **CI/CD (GitHub Actions)**:
    - Automated pipeline to build and deploy the frontend to GitHub Pages on every push to the `main` branch.
