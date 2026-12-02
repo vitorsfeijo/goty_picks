@@ -63,6 +63,11 @@ export const StatsView: React.FC<StatsViewProps> = ({ edition, votes, currentPla
       </div>
     )}
     {loading && !ballots && <p role="status" className="text-sm text-slate-400">Carregando escolhas da comunidade...</p>}
+    {configured && !currentPlayer && Object.keys(votes).length > 0 && (
+      <p className="rounded-xl border border-violet-500/20 bg-violet-500/5 p-4 text-sm text-violet-200">
+        Suas escolhas estão salvas só neste navegador e ainda não contam aqui. Entre na sua conta para elas aparecerem para todos.
+      </p>
+    )}
 
     {ballots ? <>
       <div className="grid grid-cols-2 gap-3 sm:max-w-md">
@@ -98,6 +103,6 @@ export const StatsView: React.FC<StatsViewProps> = ({ edition, votes, currentPla
           onSelectPlayer={setSelectedPlayerId}
         />
       )}
-    </> : !loading && <CategoryStatsTable edition={edition} userVotes={votes} />}
+    </> : !configured && <CategoryStatsTable edition={edition} userVotes={votes} />}
   </div>;
 };
